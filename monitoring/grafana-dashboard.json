@@ -1,0 +1,25 @@
+{
+  "title": "Platform Overview",
+  "panels": [
+    {
+      "title": "CPU Usage",
+      "type": "timeseries",
+      "targets": [{ "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"platform\",pod=~\"api-.*\"}[5m])) by (pod)" }]
+    },
+    {
+      "title": "Memory Usage",
+      "type": "timeseries",
+      "targets": [{ "expr": "sum(container_memory_working_set_bytes{namespace=\"platform\",pod=~\"api-.*\"}) by (pod)" }]
+    },
+    {
+      "title": "Request Rate",
+      "type": "timeseries",
+      "targets": [{ "expr": "sum(rate(http_requests_total[1m])) by (route, status)" }]
+    },
+    {
+      "title": "Pod Restarts",
+      "type": "timeseries",
+      "targets": [{ "expr": "sum(kube_pod_container_status_restarts_total{namespace=\"platform\"}) by (pod)" }]
+    }
+  ]
+}
