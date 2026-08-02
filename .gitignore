@@ -1,0 +1,62 @@
+# --- Node / React (apps/frontend, apps/api) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+.vite/
+*.local
+
+# Env files (secrets, DB URLs, API keys — never commit these)
+.env
+.env.*
+!.env.example
+
+# --- Docker ---
+*.pid
+
+# --- Kubernetes / kind ---
+kind-config.yaml
+kubeconfig
+kubeconfig.yaml
+*.kubeconfig
+
+# --- Helm ---
+charts/**/charts/*.tgz
+charts/**/Chart.lock
+*.tgz
+
+# --- Argo CD ---
+argocd-cli-config
+
+# --- Terraform (if you add infra-as-code later) ---
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# --- Secrets (raw, unsealed — never commit these) ---
+*secret*.yaml
+!*secret*.example.yaml
+sealed-secrets-key.yaml
+*.pem
+*.key
+*.crt
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Logs ---
+*.log
+logs/

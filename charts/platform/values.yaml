@@ -1,0 +1,22 @@
+frontend:
+  image: chienphung/frontend
+  tag: "1.0.0"
+  replicas: 2
+
+api:
+  image: chienphung/api
+  tag: "1.0.0"
+  replicas: 2
+  hpa:
+    minReplicas: 2
+    maxReplicas: 10
+    cpuTargetPercent: 60
+
+postgres:
+  user: appuser
+  password: changeme-use-sealed-secrets-in-real-life
+  db: appdb
+  storage: 5Gi
+
+ingress:
+  host: platform.example.com
